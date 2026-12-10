@@ -27,7 +27,11 @@
   /* The board's own width, so every sizing decision below is derived from one
      number: square cells, digits scaled to the cell, and nothing that has to be
      kept in step by hand. */
-  --board: min(94vw, 30rem, calc(100vh - 19rem));
+  /* `100dvh`, not `100vh`: the board's ceiling is the screen the reader
+     actually has, and vh is the height the screen has only while the URL bar
+     is hidden — with the bar up the ceiling sat above the visible bottom and
+     the tools row slid under the browser chrome. */
+  --board: min(94vw, 30rem, calc(100dvh - 19rem));
 }
 
 @media (prefers-color-scheme: light) {
@@ -295,7 +299,7 @@ h1 {
   border-top: 1px solid var(--line-strong);
   border-radius: .8rem .8rem 0 0;
   box-shadow: 0 -6px 24px rgb(0 0 0 / 35%);
-  max-height: 80vh;
+  max-height: 80dvh;
   overflow-y: auto;
 }
 

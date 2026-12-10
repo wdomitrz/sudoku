@@ -428,6 +428,26 @@ fn the_page_is_accessible_and_installable() {
         css.contains("prefers-color-scheme") && css.contains("prefers-reduced-motion"),
         "the stylesheet must respect both media queries"
     );
+    // A bare `vh` unit is the *large* viewport: on a phone whose URL bar is up
+    // it is taller than the visible screen, so the board's ceiling sat above
+    // the visible bottom and the tools row slid under the browser chrome.
+    // Comments are stripped first: prose may discuss the units; declarations
+    // may not use the bare one.
+    let mut stripped = String::with_capacity(css.len());
+    let mut rest = css.as_str();
+    while let Some((head, tail)) = rest.split_once("/*") {
+        stripped.push_str(head);
+        match tail.split_once("*/") {
+            Some((_, after)) => rest = after,
+            None => break,
+        }
+    }
+    stripped.push_str(rest);
+    assert!(
+        !stripped.replace("dvh", "").replace("svh", "").contains("vh"),
+        "a bare vh unit sizes against the large viewport and can grow past the \
+         visible screen once the URL bar is up; write dvh (or svh)"
+    );
 }
 
 /// No visible text may name the implementation.
