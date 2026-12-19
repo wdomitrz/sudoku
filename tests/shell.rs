@@ -444,7 +444,10 @@ fn the_page_is_accessible_and_installable() {
     }
     stripped.push_str(rest);
     assert!(
-        !stripped.replace("dvh", "").replace("svh", "").contains("vh"),
+        !stripped
+            .replace("dvh", "")
+            .replace("svh", "")
+            .contains("vh"),
         "a bare vh unit sizes against the large viewport and can grow past the \
          visible screen once the URL bar is up; write dvh (or svh)"
     );
@@ -1782,10 +1785,7 @@ permissions:
         env.get("CARGO_TERM_COLOR").map(String::as_str),
         Some("always"),
     );
-    assert_eq!(
-        env.get("RUST_BACKTRACE").map(String::as_str),
-        Some("1"),
-    );
+    assert_eq!(env.get("RUST_BACKTRACE").map(String::as_str), Some("1"),);
     // The block ended at `permissions:`; this key is indented the same way and
     // would be swallowed by a reader that kept going.
     assert!(
